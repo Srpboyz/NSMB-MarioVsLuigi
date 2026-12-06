@@ -25,9 +25,13 @@ namespace NSMB.Cameras {
                 aspect = 16f / 9f;
             }
 
-            // https://forum.unity.com/threads/how-to-calculate-horizontal-field-of-view.16114/#post-2961964
-            double aspectReciprocals = 1d / aspect;
-            ourCamera.orthographicSize = Mathf.Min(target, (float) (target * (16d/9d) * aspectReciprocals));
+            if (aspect >= 16f / 9f) {
+                // Ultrawide or 16:9: keep the fixed vertical view.
+                ourCamera.orthographicSize = target;
+            } else {
+                // Narrower aspect: fit horizontally instead.
+                ourCamera.orthographicSize = Mathf.Min(target, target * (16f / 9f) / aspect);
+            }
         }
     }
 }
